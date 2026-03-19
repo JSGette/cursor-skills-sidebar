@@ -1,0 +1,84 @@
+{
+  "name": "cursor-skills-sidebar",
+  "displayName": "Skills Sidebar",
+  "description": "Discover and invoke SKILL.md files from a sidebar panel",
+  "version": "0.1.0",
+  "publisher": "jsgette",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skills-sidebar",
+          "title": "Skills",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "skills-sidebar": [
+        {
+          "id": "skillsView",
+          "name": "Skills"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skills-sidebar.invokeSkill",
+        "title": "Invoke Skill",
+        "icon": "$(play)"
+      },
+      {
+        "command": "skills-sidebar.refresh",
+        "title": "Refresh Skills",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "skills-sidebar.openSkillFile",
+        "title": "Open SKILL.md",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "skills-sidebar.refresh",
+          "when": "view == skillsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "skills-sidebar.invokeSkill",
+          "when": "view == skillsView && viewItem == skill",
+          "group": "inline"
+        },
+        {
+          "command": "skills-sidebar.openSkillFile",
+          "when": "view == skillsView && viewItem == skill"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.4.0"
+  }
+}
